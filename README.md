@@ -1,300 +1,108 @@
-# 🌍 Auditing Geographic Bias in AI-Driven ESG Scoring
+# Auditing Geographic Bias in AI-Driven ESG Scoring
 
-### A SHAP-Based Explainability Analysis and Disclosure-Adjusted ESG Scoring (DAES) Framework for Rating Parity Between Global North and Global South Firms
+**Do machine-learning ESG scoring models treat Global South firms differently from Global North firms, and if so, can the gap be measured and corrected?**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
-[![Research](https://img.shields.io/badge/Research-ICAIF%202026-8B5CF6?style=for-the-badge)](https://icaif2026.org/)
-[![XAI](https://img.shields.io/badge/Explainable-AI-EC4899?style=for-the-badge)](https://shap.readthedocs.io/)
-[![ESG](https://img.shields.io/badge/Domain-ESG%20Fairness-0EA5E9?style=for-the-badge)]()
+This repository contains the full, reproducible pipeline for a study that combines out-of-sample machine learning (XGBoost with nested tuning), econometric gap decomposition (Blinder–Oaxaca), SHAP explainability, and controlled-bias simulations to audit North–South disparities in ESG scores. It also evaluates a proposed correction, *Disclosure-Adjusted ESG Scoring* (DAES).
 
+*Aarya Patankar · Aarya Kulkarni*
 
-
-*Aarya Patankar*
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/license-MIT-22C55E)](LICENSE)
 
 ---
 
-## 📌 Project Overview
+## Research questions
 
-This repository contains the full end-to-end research pipeline for our paper submitted to **ICAIF 2026**. The project investigates whether AI-based ESG (Environmental, Social, and Governance) scoring systems encode and perpetuate geographic bias against firms from the **Global South** — particularly those in Africa, Asia, Latin America, and the Middle East — relative to firms from the **Global North** (Europe, North America, Oceania).
+1. Is there a North–South gap in ESG scores, and is it explained by observable firm fundamentals (size, profitability, emissions, resource intensity, industry)?
+2. Does a predictive ESG model make systematically larger or more biased errors for Global South firms?
+3. How much of the model's predictive power comes from geography rather than firm characteristics?
+4. Can each bias measure (Oaxaca unexplained gap, SHAP geography attribution, error gaps) recover a bias of *known* size? And does DAES correct it?
 
-Beyond auditing baseline model disparities, this repository:
-- Uses a **Blinder-Oaxaca (1973) decomposition** to formally test how much of the North-South ESG gap is explained by legitimate covariate differences (firm size, emissions, profitability) versus unexplained by them — i.e., how much survives even after holding firm characteristics constant.
-- Implements **Disclosure-Adjusted ESG Scoring (DAES)**, a dynamic, macro-institutional correction framework that leverages real World Bank Regulatory Quality data to compute each region's **Disclosure Infrastructure Index (DII)**, and scales training targets accordingly.
+## Key results
 
----
+All model results are out-of-sample, from 5-fold cross-validation split **by company** (no company appears in both train and test). Confidence intervals come from a **company-level bootstrap**.
 
-## 💡 Research Motivation
+**1. A large gap that firm fundamentals do not explain.** Global North firms score **16.1 points higher** (95% CI 14.4–17.8; company-clustered OLS). Controlling for revenue, margins, market cap, growth, emissions, water, energy, resource intensities and industry leaves the gap unchanged (16.5). In a Blinder–Oaxaca decomposition, the *explained* part is −0.30 (CI −1.44 to 0.91) and the *unexplained* part is **16.40** (CI 15.10–17.72).
 
-ESG scores have become a dominant mechanism through which investors, regulators, and stakeholders assess corporate sustainability. However, the frameworks and data used to generate these scores are predominantly developed by Western rating agencies, calibrated to Western regulatory standards, and evaluated primarily on Global North firms.
+**2. The gap is entirely in the Social and Governance pillars.**
 
-This creates a structural risk: AI models trained on such scores may **learn, encode, and amplify** the geographic inequalities baked into the underlying data — not because the models are inherently biased, but because the input signals themselves carry historical and institutional disclosure disadvantages for Global South firms.
+| Pillar | North − South gap | 95% CI |
+|---|---:|---:|
+| Environmental | −0.90 | −4.28 to 2.52 |
+| Social | **22.32** | 19.69 to 24.88 |
+| Governance | **26.92** | 24.29 to 29.50 |
 
-Understanding and auditing this bias is critical for:
-- **Equitable capital allocation** — ensuring Global South firms are not systematically under-financed due to structural reporting deficits.
-- **ESG policy design** — informing how rating agencies should adapt their methodologies for emerging markets.
-- **AI accountability & Bias Mitigation** — demonstrating how XAI tools (SHAP), formal decomposition methods (Oaxaca-Blinder), and institutional target-scaling (DAES) can jointly audit and correct geographic bias.
+Environmental scores, the pillar most tied to measurable physical data, show no regional gap.
 
----
+**3. Geography is the model's main signal.** The tuned XGBoost model reaches pooled out-of-fold R² = **0.577** (CI 0.538–0.612), MAE 8.35. Removing `Region` and `Market_Type` drops R² to **0.274**, and a model using *only* region reaches 0.287. Without geography, the model over-predicts South firms by 7.0 points and under-predicts North firms by 9.3.
 
-## ❓ Research Questions
+**4. Prediction errors are only slightly larger for the South.** The South − North MAE gap is **0.75 points** (CI 0.05–1.48, bootstrap p ≈ 0.03), about 9% of MAE. None of the 21 pairwise region differences survives Holm correction.
 
-> 1. *Do AI-driven ESG scoring models exhibit geographic bias by systematically predicting lower scores or producing higher prediction errors for firms from the Global South compared to those from the Global North?*
-> 2. *How much of the observed North-South ESG gap is explained by legitimate differences in firm characteristics, versus unexplained by them (i.e., attributable to how firms are scored rather than what they look like)?*
-> 3. *How do feature importances shift during sub-pillar ablation when raw operational signals replace aggregated scores?*
-> 4. *Can a Disclosure-Adjusted ESG Scoring (DAES) framework, grounded in real institutional data, dynamically shrink the Global North vs. Global South rating gap without distorting global model performance?*
+**5. Error-gap fairness metrics miss level bias.** In simulations with a planted South penalty of 0–16 points, the Oaxaca unexplained gap recovers the true bias almost exactly (planted 10 → estimated 10.04; planted 16 → 16.04), and so does SHAP geography attribution. The MAE gap stays flat at about 0.2 regardless of bias size. A model can be biased and still look "fair" on accuracy parity.
 
----
+**6. DAES does not pass the simulation test.** DAES scales targets by `1 + α(1 − DII)`, where DII is a region-level index built from World Bank Regulatory Quality. When **no bias is planted**, DAES *creates* a North–South distortion (bias difference +8.2 points at α = 0.25). When bias is planted, it removes only part of it. A simple Oaxaca-based shift fitted on training folds matches the oracle in every scenario (RMSE vs. true scores 10.89 vs. oracle 10.90). On the real data, DAES at α = 0.25 lowers R² from 0.577 to 0.335.
 
-## ✨ Key Features
+**7. Model choice.** On the same company-level folds, regularised linear regression (Ridge, R² 0.611 ± 0.062) slightly outperforms the tuned XGBoost (0.572 ± 0.055). Random Forest (0.480) and MLP (0.419) are lower.
 
-| Feature | Description |
-|---|---|
-| 🤖 **Multi-Model Prediction** | Baseline and ablation-feature ESG prediction using XGBoost, Random Forest, LightGBM, Ridge, and MLP |
-| 📊 **Sub-Pillar Ablation Study** | `ablation_shap.py` — removes aggregated ESG sub-scores to audit raw feature reliance |
-| ⚖️ **Oaxaca-Blinder Decomposition** | `oaxaca_decomposition.py` — splits the North-South gap into explained (legitimate covariates) vs. unexplained (bias) components, with bootstrap confidence intervals |
-| 🌐 **Institutional DII Integration** | `compute_dii.py` — Region-level Disclosure Infrastructure Index (DII) computed from real 2024 World Bank Worldwide Governance Indicators (not asserted) |
-| ⚙️ **DAES Mitigation Framework** | `daes.py` — dynamic target scaling to correct institutional disclosure deficits, using real computed DII |
-| 📈 **Two Independently-Derived Alphas** | `daes_alpha_sweep.py` (kneedle-verified accuracy/fairness knee, α₀ = 0.275) and `oaxaca_decomposition.py` (bias-closing target, α₀ = 0.431) |
-| 🔍 **SHAP Explainability** | Global feature importance (beeswarm, bar) and before/after SHAP shift analysis across baseline, ablation, and DAES-corrected models |
-| ⚖️ **Geographic Fairness Audit** | Disaggregated predictions across 7 regions, 2 market types, and Global North vs. South |
-| 📐 **Statistical Hypothesis Testing** | `stat_analysis.py` — t-tests, Mann-Whitney U, and one-way ANOVA |
+> **Data caveat.** The provenance of the company-level dataset is not verified (generic company names, a perfectly balanced 1,000 × 11-year panel). It may be synthetic. Results should be read as a methodological demonstration until replicated on a verified source. See [`data/DATA_SOURCES.md`](data/DATA_SOURCES.md).
 
----
-
-## 🗂️ Repository Structure
+## Repository structure
 
 ```
-aiml/
-│
-├── 📓 notebooks/                   # Jupyter notebooks — run in order 01 → 07
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   ├── 03_feature_engineering.ipynb
-│   ├── 04_modeling_xgboost.ipynb
-│   ├── 05_modeling_rf_lgbm.ipynb
-│   ├── 06_shap_analysis.ipynb
-│   └── 07_fairness_evaluation.ipynb
-│
-├── 📁 data/
-│   ├── company_esg_financial_dataset.csv  # Raw dataset (11,000 firms)
-│   ├── cleaned_esg.csv                    # Cleaned dataset
-│   ├── world_bank_governance.csv          # Real 2024 World Bank Regulatory Quality (222 countries)
-│   └── dii_by_region.csv                  # Region-level DII computed by compute_dii.py
-│
-├── 📁 results/
-│   ├── model_comparison.csv
-│   ├── shap_feature_importance.csv
-│   ├── ablation_shap_importance.csv
-│   ├── multimodal_baseline_results.csv    # 5-model comparison on ablation feature set
-│   ├── daes_alpha_sweep.csv               # Pareto sweep, alpha_0 = 0.00 to 0.50
-│   ├── daes_shap_importance.csv
-│   ├── oaxaca_decomposition.csv           # Explained/unexplained/interaction + 95% CIs
-│   ├── oaxaca_bootstrap_draws.csv         # Raw 500-iteration bootstrap draws
-│   ├── oaxaca_derived_alpha.txt           # Bias-closing alpha derivation
-│   ├── dii_old_vs_new_comparison.csv      # Provenance: hardcoded vs. computed DII
-│   ├── fairness_metrics.csv
-│   ├── fairness_region.csv
-│   └── fairness_markettype.csv
-│
-├── 📁 figures/
-│   ├── shap_summary.png / shap_bar.png / top10_shap_features.png
-│   ├── ablation_shap_bar.png / ablation_esg_region.png
-│   ├── multimodal_xgb_shap.png
-│   ├── daes_pareto_frontier.png
-│   ├── daes_before_after.png
-│   ├── daes_shap_comparison.png
-│   └── oaxaca_decomposition.png           # Explained/unexplained bar chart with 95% CIs
-│
-├── 📄 ablation_shap.py             # Sub-pillar ablation modeling script
-├── 📄 compute_dii.py               # Computes real region-level DII from World Bank data
-├── 📄 daes_alpha_sweep.py          # Grid search for DAES Pareto knee point
-├── 📄 daes.py                      # Production DAES execution (reads computed DII)
-├── 📄 oaxaca_decomposition.py      # Blinder-Oaxaca gap decomposition + bootstrap CIs
-├── 📄 multimodal_eval.py           # 5-model benchmark on ESG_Overall (ablation feature set)
-├── 📄 stat_analysis.py             # Statistical testing script (scipy)
-├── 📄 requirements.txt
-├── 📄 .gitignore
-└── 📄 README.md
+├── data/
+│   ├── raw/                     company_esg_financial_dataset.csv, world_bank_governance.csv
+│   ├── processed/               cleaned_esg.csv (raw + Market_Type), dii_by_region.csv
+│   └── DATA_SOURCES.md          provenance, transformations, known limitations
+├── pipeline/                    analysis scripts, run in numeric order (see below)
+├── configs/                     tuned XGBoost hyper-parameters (final_config_v2.json is the final model)
+├── results/
+│   ├── tables/                  CV metrics, bootstrap CIs, ablation, SHAP, Oaxaca, DAES
+│   ├── predictions/             out-of-fold predictions for every model variant
+│   └── simulations/             controlled-bias simulation outputs
+└── legacy/                      superseded v1 analysis, kept for transparency (see legacy/README.md)
 ```
 
----
+## Pipeline
 
-## 🔄 Workflow
+| Step | Script | What it does | Main output |
+|---|---|---|---|
+| 0 | `step_0_compute_dii.py` | Region-level DII from World Bank Regulatory Quality (2024) | `data/processed/dii_by_region.csv` |
+| 1.1–1.3 | `step_1_*` | Data checks, feature matrix, company-level hold-out sanity check | console |
+| 1.4–1.5 | `step_1_4_baseline_cv.py`, `step_1_5_baseline_summary.py` | Baseline XGBoost, 5-fold company CV | `cv_results_baseline.csv`, `table_cv_summary.csv` |
+| 2.1 | `step_2_1_engineered_features.py` | Adds intensity features (carbon/water/energy per revenue) | `step2_1_results.csv` |
+| 2.2–2.4 | `step_2_2_*` → `step_2_4_nested_tuning.py` | Hyper-parameter tuning; nested CV (3-fold inner, grouped) | `configs/final_config_v2.json`, `oof_predictions_tuned2.csv` |
+| 3.1–3.4 | `step_3_*` | Company bootstrap CIs: overall, by region (Holm), paired vs. baseline; LaTeX tables | `bootstrap_overall.csv`, `table_region_*.csv` |
+| 4.0 | `step_4_0_descriptive_regressions.py` | Clustered OLS gap, region effects vs. DII, slope heterogeneity | console |
+| 4.1 | `step_4_1_geography_ablation.py` | Full vs. no-Market_Type vs. no-geography vs. region-only | `table_ablation_*.csv` |
+| 4.2 | `step_4_2_grouped_shap.py` | Out-of-fold TreeSHAP, grouped by feature family | `table_shap_grouped.csv` |
+| 4.3 | `step_4_3_oaxaca_bootstrap.py` | Blinder–Oaxaca, overall and by pillar, company bootstrap | `table_bo_bootstrap.csv` |
+| 4.4 | `step_4_4_bias_recovery_simulation.py` | Plants a known bias δ ∈ {0, 2, 5, 10, 16}; checks each measure recovers it | `sim_summary.csv` |
+| 4.5 | `step_4_5_daes_simulation.py` | Compares DAES, drop-geography and Oaxaca shift against an oracle | `sim_daes_summary.csv` |
+| 5 | `step_5_model_comparison_and_daes.py` | Ridge / RF / MLP / XGBoost; DAES on real data | `table_multimodel_folds.csv`, `table_daes_real.csv` |
+| 6.1–6.3 | `step_6_*` | Extended scenarios: region-specific bias, pillar-specific bias, legitimate gaps, slope heterogeneity | `sim_scen_*.csv` (not yet committed) |
 
-```
-Raw Dataset (11,000 firms)
-                                 │
-                                 ▼
-                      01–03 · Data & Preprocessing
-                                 │
-                                 ▼
-                     04–05 · Baseline ML Modeling
-                 XGBoost, Random Forest, LightGBM benchmark
-                                 │
-                                 ▼
-                     06–07 · Explainability & Fairness
-                 SHAP audit & regional disparity testing
-                                 │
-        ┌────────────────────────┼────────────────────────┐
-        ▼                        ▼                         ▼
-📄 ablation_shap.py    📄 oaxaca_decomposition.py   📄 compute_dii.py
-Sub-Pillar Ablation     Explained vs. unexplained     Real DII from World
-                         gap decomposition             Bank governance data
-        │                        │                         │
-        │                        │                         ▼
-        │                        │                   📄 daes_alpha_sweep.py
-        │                        │                   Kneedle-verified alpha
-        │                        │                         │
-        │                        └────────────┬────────────┘
-        │                                      ▼
-        │                                📄 daes.py
-        │                        Execute DAES (α₀ = 0.275, real DII)
-        │                        Generate final SHAP & predictions
-        └──────────────────────────┬──────────────────────┘
-                                    ▼
-                       stat_analysis.py & Paper
-```
-
----
-
-## ⚖️ Disclosure-Adjusted ESG Scoring (DAES)
-
-### Framework Formulation
-
-$$y_{\text{DAES}, i} = y_i \times \left(1 + \alpha_0 \cdot (1 - DII_i)\right)$$
-
-Where $DII_i \in [0, 1]$ is now computed — not asserted — from real 2024 World Bank Worldwide Governance Indicators (`compute_dii.py`), aggregating country-level Regulatory Quality estimates to each of the dataset's 7 regions and min-max normalizing to a 0–1 scale.
-
-### Two Independently-Derived Values of α₀
-
-DAES requires choosing how aggressively to correct. We report two, from two different criteria, rather than asserting one:
-
-| Method | α₀ | Criterion |
-|---|---|---|
-| **Kneedle algorithm** (Satopaa et al., 2011) on the RMSE-vs-α sweep | **0.275** | Statistical: the point where further correction starts costing disproportionately more model fit |
-| **Blinder-Oaxaca decomposition** | **0.431** | Normative: the value that closes the *entire* unexplained (bias-attributable) portion of the gap |
-
-We adopt **α₀ = 0.275** as the conservative operating value and report 0.431 as the theoretical upper bound, discussing the trade-off explicitly rather than picking one silently.
-
-### Pareto Optimization Results (α₀ Sweep)
-
-| α₀ | RMSE ↑ | North Mean | South Mean | Signed Gap (N–S) ↓ | Bias Reduction |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 0.000 (Baseline) | 8.66 | 62.95 | 47.51 | +15.44 | 0.0% |
-| 0.150 | 9.29 | 64.55 | 51.82 | +12.73 | -17.6% |
-| **0.275 (Kneedle Knee)** ⭐ | 10.57 | 65.88 | 55.51 | +10.38 | -32.8% |
-| 0.500 (Aggressive) | 14.41 | 68.40 | 62.08 | +6.32 | -59.1% |
-
----
-
-## ⚖️ Blinder-Oaxaca Gap Decomposition
-
-Before assuming the full North-South gap is bias, we test it. Fitting separate OLS models per group on real covariates (Revenue, ProfitMargin, MarketCap, GrowthRate, CarbonEmissions, WaterUsage, EnergyConsumption, Industry — deliberately excluding ESG sub-scores and Region/Market_Type to avoid circularity), we decompose the gap and bootstrap 500 firm-level resamples for confidence intervals:
-
-| Component | Point Estimate | 95% CI | % of Total Gap |
-|---|---:|---:|---:|
-| **Total gap** | 16.15 | [15.58, 16.65] | 100.0% |
-| **Explained** (legitimate covariates) | -0.33 | [-0.68, -0.02] | -2.1% |
-| **Unexplained** (bias) | 16.44 | [16.06, 16.78] | 101.8% |
-| Interaction | 0.04 | [-0.07, 0.15] | 0.2% |
-
-**Interpretation:** essentially none of the North-South gap is explained by real business fundamentals in this dataset — firms that look identical on paper still score differently by region. This result is only as strong as the covariates tested; it is evidence *consistent with* bias, not proof of it (see Limitations).
-
----
-
-## 📊 Summary of Key Findings
-
-1. **A 16.15-point baseline gap exists** between Global North and Global South firms (p < 0.0001), and the Blinder-Oaxaca decomposition shows this gap is not explained by legitimate covariate differences.
-2. **Sub-pillar scores mask geographic proxies:** in baseline models, aggregated ESG sub-scores dominate SHAP weight; ablating them shifts model reliance onto `Market_Type`, which becomes the #1 SHAP feature.
-3. **DAES correction reduces reliance on geography as a mechanism, not just on paper:** after DAES-correcting the training target, `Market_Type` SHAP importance drops from 8.10 (ablation, uncorrected) to 5.47 (post-correction), falling behind real financial signals — direct mechanistic evidence the correction changes what the model actually learns.
-4. **Random Forest slightly outperforms XGBoost** on the ablation (no-sub-score) feature set (R² = 0.731 vs. 0.675); Ridge (0.320) and MLP (0.599) lag behind both tree ensembles — reported honestly rather than assuming XGBoost wins by default.
-5. **DAES at α₀ = 0.275 closes 32.8% of the gap**; a formally-derived α₀ = 0.431 would close the full Oaxaca-identified unexplained component, at a higher RMSE cost.
-
----
-
-## 🚀 Quick Start & Script Execution
-
-### 1. Installation
+## Reproducing
 
 ```bash
-git clone https://github.com/aaryakulkarnii/aiml.git
-cd aiml
-python -m venv .venv
-
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
-
+git clone https://github.com/rareya/esg_bias.git
+cd esg_bias
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+
+# run from the repository root, in order
+python pipeline/step_0_compute_dii.py
+python pipeline/step_1_4_baseline_cv.py
+# ... and so on through step_5; step_6_* take arguments, see each script's docstring
 ```
 
-### 2. Running Core Scripts (in order)
+All randomness is seeded (`SEED = 42`) and every step uses the same company-to-fold assignment. XGBoost results can still differ slightly in the third decimal across library versions and thread counts.
 
-```bash
-# Step 1: Baseline statistical hypothesis testing
-python stat_analysis.py
+## Limitations
 
-# Step 2: Sub-pillar ablation study
-python ablation_shap.py
+- **Unverified data.** See the caveat above. Any claim about real-world rating agencies needs a verified dataset such as MSCI, Sustainalytics or Refinitiv scores.
+- **"Unexplained" is not "bias".** The Oaxaca unexplained component also absorbs any legitimate driver that is not among the covariates (for example disclosure quality or governance practices). Scenario C2 in step 6.3 tests this.
+- **Geography is coarse.** Firms carry only a broad region label, so DII is region-level, and `Market_Type` is identical to the North/South split (a deterministic function of region). SHAP credit between `Region` and `Market_Type` is therefore interchangeable and should be read jointly.
+- **DII is a proxy.** Regulatory Quality is not a direct measure of ESG disclosure infrastructure.
 
-# Step 3: Multi-model benchmark on ablation feature set
-python multimodal_eval.py
+## License
 
-# Step 4: Blinder-Oaxaca gap decomposition
-python oaxaca_decomposition.py
-
-# Step 5: Compute real region-level DII from World Bank data
-python compute_dii.py
-
-# Step 6: DAES hyperparameter sweep (generates Pareto plot)
-python daes_alpha_sweep.py
-
-# Step 7: Execute DAES framework at operating alpha (0.275)
-python daes.py
-```
-
----
-
-## ⚠️ Limitations
-
-- **"Unexplained" is not proof of bias.** The Oaxaca-Blinder decomposition is only as good as the covariates tested. A legitimate driver of the gap not present in this dataset (e.g. disclosure completeness, reporting lag) would also register as "unexplained." Future work should test additional covariates directly rather than relying on Region as a catch-all proxy.
-- **Dataset scope.** Analysis relies on a single firm-level dataset; validation against independently disclosed real-world ESG scores (e.g. MSCI, Sustainalytics) is left to future work.
-- **Region-level, not firm-level, DII.** DII is computed and applied at the regional level; a firm-level DII using each company's actual headquarters country would be a natural extension.
-
----
-
-## 📝 Citation
-
-```bibtex
-@inproceedings{kulkarni2026esgbias,
-  title     = {Auditing Geographic Bias in AI-Driven ESG Scoring: A SHAP-Based
-               Explainability Analysis and Disclosure-Adjusted ESG Scoring (DAES) Framework},
-  author    = {Patankar, Aarya and Kulkarni, Aarya},
-  booktitle = {Proceedings of the 7th ACM International Conference on AI in Finance (ICAIF 2026)},
-  year      = {2026},
-  address   = {Milan, Italy},
-  url       = {https://github.com/aaryakulkarnii/aiml}
-}
-```
-
----
-
-## 👥 Authors
-
-- **Aarya Patankar**
-- **Aarya Kulkarni**
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the LICENSE file for details.
-
----
-
-**Built with ❤️ for open and equitable AI research**
-
-*ICAIF 2026, Milan, Italy*
+MIT. See [LICENSE](LICENSE).

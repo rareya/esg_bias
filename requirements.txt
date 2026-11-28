@@ -1,11 +1,12 @@
-pandas>=2.0.0
-numpy>=1.24.0
-scikit-learn>=1.3.0
-xgboost>=1.7.0
-lightgbm>=4.0.0
-shap>=0.42.0
-matplotlib>=3.7.0
-seaborn>=0.12.0
-scipy>=1.11.0
-jupyter>=1.0.0
-openpyxl>=3.1.0
+# Current pipeline (pipeline/)
+pandas>=2.0
+numpy>=1.24
+scipy>=1.11
+scikit-learn>=1.3
+xgboost>=2.0
+statsmodels>=0.14
+pycountry-convert>=0.7   # step_0_compute_dii.py
+
+# Legacy scripts only (legacy/scripts/)
+shap>=0.42
+matplotlib>=3.7

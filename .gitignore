@@ -1,22 +1,22 @@
-# Data files (large)
-data/raw/*.csv
-data/processed/*.csv
-*.xlsx
-
-# Large trained model files (>100 MB — exceeds GitHub file size limit)
-# To version large models, use Git LFS: https://git-lfs.github.com
-results/random_forest.pkl
-aiml
 # Python
 __pycache__/
 *.py[cod]
-.ipynb_checkpoints/
 *.egg-info/
-dist/
-.env
-venv/
+.ipynb_checkpoints/
 .venv/
+venv/
+.env
 
-# OS
+# Trained models (regenerate from the pipeline instead of committing binaries)
+*.pkl
+*.joblib
+
+# Spreadsheets / scratch
+*.xlsx
+*.zip
+
+# OS / editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
