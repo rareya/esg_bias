@@ -10,3 +10,7 @@ pycountry-convert>=0.7   # step_0_compute_dii.py
 # Legacy scripts only (legacy/scripts/)
 shap>=0.42
 matplotlib>=3.7
+
+# Real-data validation (validation/)
+openpyxl>=3.1
+tabulate>=0.9
