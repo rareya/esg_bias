@@ -41,10 +41,31 @@ This file records the origin, processing, and known limitations of each dataset 
 
 - **Local file:** `data/company_esg_financial_dataset.csv`
 - **Role:** company/firm-year ESG and financial variables used in the main analysis.
-- **Observed schema includes:** company identifier/name, industry, region, year, revenue, profit margin, market capitalization, growth rate, overall and E/S/G scores, carbon emissions, water usage, and energy consumption.
-- **Original source, download URL, licence, data-generation process, and download date:** **not yet independently verified**. Do not attribute this dataset to the World Bank merely because the separate governance input came from a World Bank DataBank download.
-- **Current audit concern:** the file structure reportedly contains 11,000 rows across 2015–2025, with generic company labels. These characteristics raise the possibility that it is synthetic or simulated, but this must be established from source documentation or reproducible matching before making a definitive claim.
-- **Required next steps:** trace the file through repository history and source candidates; inspect the full schema, row counts, missingness, duplicate keys, value distributions, and repeated patterns; document whether observations are real, synthetic, or mixed; establish permission/licence and appropriate citation. Until resolved, any empirical claims must clearly disclose the uncertainty.
+-**File used** data/raw/company_esg_financial_dataset.csv
+
+**Dataset name**: company_esg_financial_dataset.csv
+
+**Dataset characteristics**: 11,000 company-year observations covering 1,000 simulated companies across 2015–2025. Each row represents a company in a particular year; the 11,000 rows do not represent 11,000 unique companies.
+
+**Dataset type**: Synthetic/simulated company-level ESG and financial data, according to the documentation of the matching source repository. It should not be described as actual company-reported ESG data.
+
+**Source tracing**: The file has been matched byte-for-byte to data/company_esg_financial_dataset.csv in the public GitHub repository sight-link/esg-fin-eda. Both files have the same Git blob SHA: 4377b5c1e676ae261589fcb71eb8607355a8f071. This establishes an exact file match with that repository.
+
+**Source attribution**: The matching repository attributes the dataset to Shriyash Jagtap (Kaggle) and identifies its licence as Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+**Matching public file**: GitHub dataset file
+
+**Source documentation**: GitHub repository README
+
+**Original Kaggle download URL**: Not independently located or verified. The GitHub repository is a confirmed matching copy, but should not be represented as the original hosting location.
+
+**Data-generation process**: The source documentation identifies the dataset as synthetic. The precise generation procedure, assumptions, and simulation parameters have not yet been independently established.
+
+**Download date**: Not recorded; do not infer or invent a date.
+
+**Licence and attribution**: CC BY 4.0, as stated in the matching repository. Retain attribution to Shriyash Jagtap and include the licence reference when redistributing or adapting the dataset. Verify the original Kaggle listing and its licence terms before publication.
+
+**Important distinction**: This is the synthetic company-level input to the analysis. It is separate from the real country-level World Bank Worldwide Governance Indicators data used to construct the institutional-quality measure. The company dataset must not be attributed to the World Bank.
 
 ## 4. Cleaned/processed company data
 
