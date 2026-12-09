@@ -1,0 +1,2 @@
+chi_square_statistic,degrees_of_freedom,p_value,cramers_v,companies_tested,minimum_expected_frequency,alpha,significant_at_5_percent
+6.241298905287251,6,0.39670973878122656,0.0790018917829646,1000,65.968,0.05,False

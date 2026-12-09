@@ -1,0 +1,4 @@
+Wed Dec  9 13:29:01 2026 | scenarios=['N0', 'A', 'B'] R=2 | 335s | python 3.10.0 xgboost 1.7.6 numpy 2.2.6 pandas 2.3.3
+Wed Dec  9 13:35:24 2026 | scenarios=['C1_6'] R=2 | 125s | python 3.10.0 xgboost 1.7.6 numpy 2.2.6 pandas 2.3.3
+Wed Dec  9 13:36:39 2026 | scenarios=['C2_6'] R=2 | 61s | python 3.10.0 xgboost 1.7.6 numpy 2.2.6 pandas 2.3.3
+Wed Dec  9 13:37:38 2026 | scenarios=['D'] R=2 | 51s | python 3.10.0 xgboost 1.7.6 numpy 2.2.6 pandas 2.3.3

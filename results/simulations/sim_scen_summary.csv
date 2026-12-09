@@ -1,0 +1,64 @@
+scenario,measure,mean,sd,truth,se,error,verdict
+A,BO_expl_overall,-0.328,0.033,-0.31,0.024,-0.018,PASS
+A,BO_unexpl_Env,9.926,0.011,9.94,0.008,-0.014,
+A,BO_unexpl_Gov,8.834,1.218,9.94,0.861,-1.106,
+A,BO_unexpl_Soc,10.114,1.059,9.94,0.749,0.174,
+A,BO_unexpl_overall,9.625,0.763,9.94,0.539,-0.315,PASS
+A,BO_unexpl_reg_Africa,15.912,1.281,16.0,0.906,-0.088,PASS
+A,BO_unexpl_reg_Asia,7.971,0.214,8.0,0.152,-0.029,PASS
+A,BO_unexpl_reg_Latin America,3.838,1.38,4.0,0.976,-0.162,PASS
+A,BO_unexpl_reg_Middle East,11.04,0.285,12.0,0.202,-0.96,FAIL
+A,MAE_gap,0.139,0.511,,0.361,,
+A,SHAP_gap,9.429,0.792,9.94,0.56,-0.511,PASS
+A,SHAP_reg_Africa,15.243,1.307,16.0,0.924,-0.757,PASS
+A,SHAP_reg_Asia,8.255,0.066,8.0,0.047,0.255,PASS
+A,SHAP_reg_Latin America,4.065,1.465,4.0,1.036,0.065,PASS
+A,SHAP_reg_Middle East,10.381,0.587,12.0,0.415,-1.619,FAIL
+A,noGeo_bias_diff,9.662,0.733,9.94,0.518,-0.278,PASS
+A,noGeo_bias_reg_Africa,15.907,1.195,16.0,0.845,-0.093,PASS
+A,noGeo_bias_reg_Asia,8.55,0.006,8.0,0.004,0.55,FAIL
+A,noGeo_bias_reg_Latin America,3.535,1.385,4.0,0.98,-0.465,PASS
+A,noGeo_bias_reg_Middle East,10.872,0.458,12.0,0.324,-1.128,PASS
+A,raw_gap,9.419,0.806,9.94,0.57,-0.521,
+B,BO_expl_overall,-0.31,0.033,-0.31,0.024,-0.0,PASS
+B,BO_unexpl_Env,-0.014,0.011,0.0,0.008,-0.014,PASS
+B,BO_unexpl_Gov,13.894,1.218,15.0,0.861,-1.106,PASS
+B,BO_unexpl_Soc,15.174,1.059,15.0,0.749,0.174,PASS
+B,BO_unexpl_overall,9.685,0.763,10.0,0.539,-0.315,PASS
+B,BO_unexpl_reg_Africa,9.912,1.281,10.0,0.906,-0.088,
+B,BO_unexpl_reg_Asia,9.971,0.214,10.0,0.152,-0.029,
+B,BO_unexpl_reg_Latin America,9.838,1.38,10.0,0.976,-0.162,
+B,BO_unexpl_reg_Middle East,9.04,0.285,10.0,0.202,-0.96,
+B,MAE_gap,0.026,0.459,,0.324,,
+B,SHAP_gap,9.491,0.762,10.0,0.539,-0.509,PASS
+B,SHAP_reg_Africa,9.516,1.196,10.0,0.845,-0.484,
+B,SHAP_reg_Asia,10.091,0.053,10.0,0.038,0.091,
+B,SHAP_reg_Latin America,9.48,1.335,10.0,0.944,-0.52,
+B,SHAP_reg_Middle East,8.859,0.567,10.0,0.401,-1.141,
+B,noGeo_bias_diff,9.71,0.749,10.0,0.53,-0.29,PASS
+B,noGeo_bias_reg_Africa,9.855,1.237,10.0,0.874,-0.145,
+B,noGeo_bias_reg_Asia,10.539,0.018,10.0,0.013,0.539,
+B,noGeo_bias_reg_Latin America,9.615,1.401,10.0,0.991,-0.385,
+B,noGeo_bias_reg_Middle East,8.809,0.456,10.0,0.322,-1.191,
+B,raw_gap,9.479,0.806,10.0,0.57,-0.521,
+N0,BO_expl_overall,-0.31,0.033,-0.31,0.024,0.0,PASS
+N0,BO_unexpl_Env,-0.014,0.011,0.0,0.008,-0.014,PASS
+N0,BO_unexpl_Gov,-1.106,1.218,0.0,0.861,-1.106,FAIL
+N0,BO_unexpl_Soc,0.174,1.059,0.0,0.749,0.174,PASS
+N0,BO_unexpl_overall,-0.315,0.763,0.0,0.539,-0.315,PASS
+N0,BO_unexpl_reg_Africa,-0.088,1.281,0.0,0.906,-0.088,PASS
+N0,BO_unexpl_reg_Asia,-0.029,0.214,0.0,0.152,-0.029,PASS
+N0,BO_unexpl_reg_Latin America,-0.162,1.38,0.0,0.976,-0.162,PASS
+N0,BO_unexpl_reg_Middle East,-0.96,0.285,0.0,0.202,-0.96,FAIL
+N0,MAE_gap,0.101,0.385,,0.272,,
+N0,SHAP_gap,-0.174,0.617,0.0,0.436,-0.174,PASS
+N0,SHAP_reg_Africa,-0.119,0.985,0.0,0.697,-0.119,PASS
+N0,SHAP_reg_Asia,0.314,0.004,0.0,0.003,0.314,PASS
+N0,SHAP_reg_Latin America,-0.137,1.159,0.0,0.819,-0.137,PASS
+N0,SHAP_reg_Middle East,-0.76,0.413,0.0,0.292,-0.76,FAIL
+N0,noGeo_bias_diff,-0.276,0.785,0.0,0.555,-0.276,PASS
+N0,noGeo_bias_reg_Africa,-0.217,1.276,0.0,0.903,-0.217,PASS
+N0,noGeo_bias_reg_Asia,0.454,0.023,0.0,0.016,0.454,PASS
+N0,noGeo_bias_reg_Latin America,-0.358,1.447,0.0,1.023,-0.358,PASS
+N0,noGeo_bias_reg_Middle East,-1.008,0.51,0.0,0.361,-1.008,FAIL
+N0,raw_gap,-0.521,0.806,0.0,0.57,-0.521,
