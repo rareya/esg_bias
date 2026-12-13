@@ -1,9 +1,8 @@
 # Research Results Report
 ## Auditing Geographic Bias in AI-Driven ESG Scoring: A SHAP-Based Explainability Analysis of Rating Disparities Between Global North and Global South Firms
 
-**Authors:** Aarya Kulkarni  
-**Conference:** AIML 2026 — Paris, France | October 26–27, 2026  
-**Report Generated:** 2026-06-25
+**Authors:** Aarya Patankar
+
 
 ---
 
