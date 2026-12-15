@@ -8,17 +8,17 @@ A,BO_unexpl_reg_Africa,15.912,1.281,16.0,0.906,-0.088,PASS
 A,BO_unexpl_reg_Asia,7.971,0.214,8.0,0.152,-0.029,PASS
 A,BO_unexpl_reg_Latin America,3.838,1.38,4.0,0.976,-0.162,PASS
 A,BO_unexpl_reg_Middle East,11.04,0.285,12.0,0.202,-0.96,FAIL
-A,MAE_gap,0.139,0.511,,0.361,,
-A,SHAP_gap,9.429,0.792,9.94,0.56,-0.511,PASS
-A,SHAP_reg_Africa,15.243,1.307,16.0,0.924,-0.757,PASS
-A,SHAP_reg_Asia,8.255,0.066,8.0,0.047,0.255,PASS
-A,SHAP_reg_Latin America,4.065,1.465,4.0,1.036,0.065,PASS
-A,SHAP_reg_Middle East,10.381,0.587,12.0,0.415,-1.619,FAIL
-A,noGeo_bias_diff,9.662,0.733,9.94,0.518,-0.278,PASS
-A,noGeo_bias_reg_Africa,15.907,1.195,16.0,0.845,-0.093,PASS
-A,noGeo_bias_reg_Asia,8.55,0.006,8.0,0.004,0.55,FAIL
-A,noGeo_bias_reg_Latin America,3.535,1.385,4.0,0.98,-0.465,PASS
-A,noGeo_bias_reg_Middle East,10.872,0.458,12.0,0.324,-1.128,PASS
+A,MAE_gap,0.061,0.49,,0.347,,
+A,SHAP_gap,9.476,0.746,9.94,0.528,-0.464,PASS
+A,SHAP_reg_Africa,15.257,1.248,16.0,0.883,-0.743,PASS
+A,SHAP_reg_Asia,8.329,0.089,8.0,0.063,0.329,PASS
+A,SHAP_reg_Latin America,4.073,1.408,4.0,0.996,0.073,PASS
+A,SHAP_reg_Middle East,10.467,0.54,12.0,0.382,-1.533,FAIL
+A,noGeo_bias_diff,9.678,0.734,9.94,0.519,-0.262,PASS
+A,noGeo_bias_reg_Africa,15.89,1.156,16.0,0.817,-0.11,PASS
+A,noGeo_bias_reg_Asia,8.598,0.023,8.0,0.016,0.598,FAIL
+A,noGeo_bias_reg_Latin America,3.54,1.405,4.0,0.993,-0.46,PASS
+A,noGeo_bias_reg_Middle East,10.896,0.461,12.0,0.326,-1.104,PASS
 A,raw_gap,9.419,0.806,9.94,0.57,-0.521,
 B,BO_expl_overall,-0.31,0.033,-0.31,0.024,-0.0,PASS
 B,BO_unexpl_Env,-0.014,0.011,0.0,0.008,-0.014,PASS
@@ -29,18 +29,40 @@ B,BO_unexpl_reg_Africa,9.912,1.281,10.0,0.906,-0.088,
 B,BO_unexpl_reg_Asia,9.971,0.214,10.0,0.152,-0.029,
 B,BO_unexpl_reg_Latin America,9.838,1.38,10.0,0.976,-0.162,
 B,BO_unexpl_reg_Middle East,9.04,0.285,10.0,0.202,-0.96,
-B,MAE_gap,0.026,0.459,,0.324,,
-B,SHAP_gap,9.491,0.762,10.0,0.539,-0.509,PASS
-B,SHAP_reg_Africa,9.516,1.196,10.0,0.845,-0.484,
-B,SHAP_reg_Asia,10.091,0.053,10.0,0.038,0.091,
-B,SHAP_reg_Latin America,9.48,1.335,10.0,0.944,-0.52,
-B,SHAP_reg_Middle East,8.859,0.567,10.0,0.401,-1.141,
-B,noGeo_bias_diff,9.71,0.749,10.0,0.53,-0.29,PASS
-B,noGeo_bias_reg_Africa,9.855,1.237,10.0,0.874,-0.145,
-B,noGeo_bias_reg_Asia,10.539,0.018,10.0,0.013,0.539,
-B,noGeo_bias_reg_Latin America,9.615,1.401,10.0,0.991,-0.385,
-B,noGeo_bias_reg_Middle East,8.809,0.456,10.0,0.322,-1.191,
+B,MAE_gap,-0.043,0.446,,0.316,,
+B,SHAP_gap,9.527,0.741,10.0,0.524,-0.473,PASS
+B,SHAP_reg_Africa,9.521,1.188,10.0,0.84,-0.479,
+B,SHAP_reg_Asia,10.098,0.079,10.0,0.056,0.098,
+B,SHAP_reg_Latin America,9.504,1.24,10.0,0.877,-0.496,
+B,SHAP_reg_Middle East,8.964,0.555,10.0,0.393,-1.036,
+B,noGeo_bias_diff,9.709,0.741,10.0,0.524,-0.291,PASS
+B,noGeo_bias_reg_Africa,9.835,1.224,10.0,0.866,-0.165,
+B,noGeo_bias_reg_Asia,10.572,0.011,10.0,0.008,0.572,
+B,noGeo_bias_reg_Latin America,9.584,1.402,10.0,0.991,-0.416,
+B,noGeo_bias_reg_Middle East,8.819,0.441,10.0,0.312,-1.181,
 B,raw_gap,9.479,0.806,10.0,0.57,-0.521,
+C1_6,BO_expl_overall,14.167,6.526,-0.31,4.615,14.477,FAIL
+C1_6,BO_unexpl_overall,26.023,0.757,10.0,0.535,16.023,FAIL
+C1_6,MAE_gap,-0.033,0.492,,0.348,,
+C1_6,SHAP_gap,14.748,0.863,10.0,0.61,4.748,FAIL
+C1_6,noGeo_bias_diff,3.617,0.366,10.0,0.259,-6.383,FAIL
+C1_6,raw_gap,15.479,0.806,16.0,0.57,-0.521,
+C2_6,BO_expl_overall,-0.316,0.004,-0.31,0.003,-0.006,PASS
+C2_6,BO_unexpl_overall,15.398,0.723,10.0,0.511,5.398,FAIL
+C2_6,MAE_gap,-0.101,0.392,,0.278,,
+C2_6,SHAP_gap,15.171,0.753,10.0,0.533,5.171,FAIL
+C2_6,noGeo_bias_diff,15.423,0.733,10.0,0.518,5.423,FAIL
+C2_6,raw_gap,15.207,0.788,16.0,0.557,-0.793,
+D,BO_expl_overall,-84583.393,48480.1,-0.31,34280.608,-84583.083,FAIL
+D,BO_ref_spread,263312.337,98799.035,0.0,69861.468,263312.337,FAIL
+D,BO_unexpl_overall,-34962.819,323025.737,10.0,228413.689,-34972.819,FAIL
+D,BO_unexpl_refN,35517.263,48479.289,10.0,34280.034,35507.263,FAIL
+D,BO_unexpl_refPooled,-0.0,0.0,10.0,0.0,-10.0,FAIL
+D,BO_unexpl_refS,-34962.819,323025.737,10.0,228413.689,-34972.819,FAIL
+D,MAE_gap,-127.659,1.065,,0.753,,
+D,SHAP_gap,-42317.717,9.13,10.0,6.456,-42327.717,FAIL
+D,noGeo_bias_diff,-2339.967,1.728,10.0,1.222,-2349.967,FAIL
+D,raw_gap,-49066.186,0.806,10.0,0.57,-49076.186,
 N0,BO_expl_overall,-0.31,0.033,-0.31,0.024,0.0,PASS
 N0,BO_unexpl_Env,-0.014,0.011,0.0,0.008,-0.014,PASS
 N0,BO_unexpl_Gov,-1.106,1.218,0.0,0.861,-1.106,FAIL
@@ -50,15 +72,15 @@ N0,BO_unexpl_reg_Africa,-0.088,1.281,0.0,0.906,-0.088,PASS
 N0,BO_unexpl_reg_Asia,-0.029,0.214,0.0,0.152,-0.029,PASS
 N0,BO_unexpl_reg_Latin America,-0.162,1.38,0.0,0.976,-0.162,PASS
 N0,BO_unexpl_reg_Middle East,-0.96,0.285,0.0,0.202,-0.96,FAIL
-N0,MAE_gap,0.101,0.385,,0.272,,
-N0,SHAP_gap,-0.174,0.617,0.0,0.436,-0.174,PASS
-N0,SHAP_reg_Africa,-0.119,0.985,0.0,0.697,-0.119,PASS
-N0,SHAP_reg_Asia,0.314,0.004,0.0,0.003,0.314,PASS
-N0,SHAP_reg_Latin America,-0.137,1.159,0.0,0.819,-0.137,PASS
-N0,SHAP_reg_Middle East,-0.76,0.413,0.0,0.292,-0.76,FAIL
-N0,noGeo_bias_diff,-0.276,0.785,0.0,0.555,-0.276,PASS
-N0,noGeo_bias_reg_Africa,-0.217,1.276,0.0,0.903,-0.217,PASS
-N0,noGeo_bias_reg_Asia,0.454,0.023,0.0,0.016,0.454,PASS
-N0,noGeo_bias_reg_Latin America,-0.358,1.447,0.0,1.023,-0.358,PASS
-N0,noGeo_bias_reg_Middle East,-1.008,0.51,0.0,0.361,-1.008,FAIL
+N0,MAE_gap,0.072,0.418,,0.295,,
+N0,SHAP_gap,-0.16,0.646,0.0,0.457,-0.16,PASS
+N0,SHAP_reg_Africa,-0.138,1.019,0.0,0.721,-0.138,PASS
+N0,SHAP_reg_Asia,0.36,0.026,0.0,0.018,0.36,PASS
+N0,SHAP_reg_Latin America,-0.13,1.174,0.0,0.83,-0.13,PASS
+N0,SHAP_reg_Middle East,-0.746,0.459,0.0,0.325,-0.746,FAIL
+N0,noGeo_bias_diff,-0.294,0.8,0.0,0.566,-0.294,PASS
+N0,noGeo_bias_reg_Africa,-0.261,1.294,0.0,0.915,-0.261,PASS
+N0,noGeo_bias_reg_Asia,0.478,0.059,0.0,0.042,0.478,PASS
+N0,noGeo_bias_reg_Latin America,-0.409,1.46,0.0,1.032,-0.409,PASS
+N0,noGeo_bias_reg_Middle East,-1.015,0.505,0.0,0.357,-1.015,FAIL
 N0,raw_gap,-0.521,0.806,0.0,0.57,-0.521,
